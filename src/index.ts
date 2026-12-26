@@ -14,7 +14,7 @@ const client = new AutoChemSdsClient();
 
 const server = new McpServer({
   name: "autochemsds-mcp",
-  version: "1.0.0",
+  version: "1.0.1",
 });
 
 function errorResult(err: unknown) {

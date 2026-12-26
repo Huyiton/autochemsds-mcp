@@ -1,20 +1,39 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "com.autochemsds/autochemsds-mcp",
-  "description": "Free chemical Safety Data Sheets (UN GHS Rev. 11 & China GB 30000), GHS/UN transport data, CAS lookup, and one-click China 11-catalog regulatory compliance screening powered by AutoChemSDS.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Huyiton/autochemsds-mcp",
+  "title": "AutoChemSDS",
+  "description": "Free chemical SDS (UN GHS Rev. 11 & GB 30000), GHS/UN transport, and China 11-catalog screening.",
+  "websiteUrl": "https://autochemsds.com/en/",
+  "icons": [
+    {
+      "src": "https://autochemsds.com/img/autochemsds-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Huyiton/autochemsds-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1512537686"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
-      "registry_type": "npm",
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "autochemsds-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "AUTOCHEMSDS_BASE_URL",
+          "description": "Optional AutoChemSDS API base URL (defaults to https://autochemsds.com)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
     }
   ]
 }

@@ -82,7 +82,7 @@ export class AutoChemSdsClient {
       const res = await fetch(url, {
         method: "GET",
         headers: {
-          "User-Agent": "AutoChemSDS-MCP/1.0.0 (+https://autochemsds.com)",
+          "User-Agent": "AutoChemSDS-MCP/1.0.1 (+https://autochemsds.com)",
           Accept: expectJson ? "application/json" : "text/markdown, text/plain;q=0.9, */*;q=0.8",
         },
         signal: controller.signal,
