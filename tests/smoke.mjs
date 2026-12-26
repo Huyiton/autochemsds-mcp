@@ -93,6 +93,19 @@ async function run() {
     assert.ok(!mdRes.isError && mdRes.content[0].text.length > 500, "get_sds_markdown should return markdown");
     console.log("get_sds_markdown OK (chars:", mdRes.content[0].text.length, ")");
 
+    // 7. ResourceTemplate read (reuses cache from step 6)
+    const resRead = await client.readResource({ uri: "autochemsds://sds/en/64-17-5" });
+    assert.ok(resRead.contents[0].text.length > 500, "readResource should return markdown");
+    console.log("readResource OK (chars:", resRead.contents[0].text.length, ")");
+
+    // 8. Prompt get with unified `identifier` arg
+    const promptRes = await client.getPrompt({
+      name: "china_chemical_compliance_audit",
+      arguments: { identifier: "71-43-2" },
+    });
+    assert.ok(promptRes.messages[0].content.text.includes("71-43-2"), "prompt should include identifier");
+    console.log("getPrompt (identifier) OK");
+
     console.log("ALL MCP SMOKE TESTS PASSED!");
   } finally {
     await client.close();

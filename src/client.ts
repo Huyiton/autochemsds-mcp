@@ -1,3 +1,9 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const pkg = require("../package.json") as { version?: string };
+export const PKG_VERSION = pkg.version || "1.0.2";
+
 export type SdsLang = "zh" | "en";
 
 export interface ApiResult<T> {
@@ -82,7 +88,7 @@ export class AutoChemSdsClient {
       const res = await fetch(url, {
         method: "GET",
         headers: {
-          "User-Agent": "AutoChemSDS-MCP/1.0.1 (+https://autochemsds.com)",
+          "User-Agent": `AutoChemSDS-MCP/${PKG_VERSION} (+https://autochemsds.com)`,
           Accept: expectJson ? "application/json" : "text/markdown, text/plain;q=0.9, */*;q=0.8",
         },
         signal: controller.signal,

@@ -2,7 +2,7 @@
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { AutoChemSdsClient, AutoChemSdsError, type SdsLang } from "./client.js";
+import { AutoChemSdsClient, AutoChemSdsError, PKG_VERSION, type SdsLang } from "./client.js";
 import {
   buildFooter,
   filterSdsSections,
@@ -14,7 +14,7 @@ const client = new AutoChemSdsClient();
 
 const server = new McpServer({
   name: "autochemsds-mcp",
-  version: "1.0.1",
+  version: PKG_VERSION,
 });
 
 function errorResult(err: unknown) {
@@ -200,16 +200,16 @@ server.registerPrompt(
     title: "Fill Company SDS Template",
     description: "Guide the AI to fetch structured AutoChemSDS data and accurately populate a user-supplied company SDS template without fabricating values.",
     argsSchema: {
-      chemical: z.string().describe("CAS number or chemical name (e.g. '67-64-1' or 'Acetone')"),
+      identifier: z.string().describe("CAS number or chemical name (e.g. '67-64-1' or 'Acetone')"),
       lang: z.enum(["en", "zh"]).optional().describe("Target SDS language ('en' or 'zh')"),
     },
   },
-  ({ chemical, lang }) => {
+  ({ identifier, lang }) => {
     const targetLang = lang ?? "en";
     const text =
       targetLang === "zh"
-        ? `请调用 \`get_sds_structured\` 工具（identifier="${chemical}", lang="zh"）获取符合 GB/T 16483 与 GB 30000 标准的 16 部分结构化数据，并按以下规则填写我提供的公司 SDS 模板：\n1. 仅使用工具返回的权威数据，严禁编造、推测或修改数值、单位、GHS 分类、H/P 语句与 UN 编号。\n2. 接口返回"无资料"的项目保持"无资料"。\n3. 先输出"模板字段 → JSON 键值"对照表供我确认，再按原格式填充，企业名称/地址/应急电话用【待填写】占位。`
-        : `Call the \`get_sds_structured\` tool (identifier="${chemical}", lang="en") to obtain structured UN GHS Rev. 11 data for all 16 SDS sections, then fill my company SDS template following these rules:\n1. Use ONLY data returned by AutoChemSDS — never invent, guess, or alter values, units, GHS classifications, H/P statements, or UN numbers.\n2. Keep "No data available" verbatim where reported.\n3. Show a "Template Field -> JSON Key" mapping table first, then populate the template while keeping supplier details as [TO BE FILLED].`;
+        ? `请调用 \`get_sds_structured\` 工具（identifier="${identifier}", lang="zh"）获取符合 GB/T 16483 与 GB 30000 标准的 16 部分结构化数据，并按以下规则填写我提供的公司 SDS 模板：\n1. 仅使用工具返回的权威数据，严禁编造、推测或修改数值、单位、GHS 分类、H/P 语句与 UN 编号。\n2. 接口返回"无资料"的项目保持"无资料"。\n3. 先输出"模板字段 → JSON 键值"对照表供我确认，再按原格式填充，企业名称/地址/应急电话用【待填写】占位。`
+        : `Call the \`get_sds_structured\` tool (identifier="${identifier}", lang="en") to obtain structured UN GHS Rev. 11 data for all 16 SDS sections, then fill my company SDS template following these rules:\n1. Use ONLY data returned by AutoChemSDS — never invent, guess, or alter values, units, GHS classifications, H/P statements, or UN numbers.\n2. Keep "No data available" verbatim where reported.\n3. Show a "Template Field -> JSON Key" mapping table first, then populate the template while keeping supplier details as [TO BE FILLED].`;
     return {
       messages: [{ role: "user", content: { type: "text", text } }],
     };
@@ -222,16 +222,16 @@ server.registerPrompt(
     title: "China Chemical Regulatory Compliance Audit",
     description: "Run a complete EHS regulatory screening for a chemical in China (all 10 catalogs + GB 18218) combined with its GHS and UN transport hazard summary.",
     argsSchema: {
-      chemical: z.string().describe("CAS number or chemical name (e.g. '71-43-2' or '苯')"),
+      identifier: z.string().describe("CAS number or chemical name (e.g. '71-43-2' or '苯')"),
     },
   },
-  ({ chemical }) => ({
+  ({ identifier }) => ({
     messages: [
       {
         role: "user",
         content: {
           type: "text",
-          text: `Please perform a comprehensive China chemical regulatory compliance audit for "${chemical}":\n1. Call \`check_china_regulations\` to check all 10 official Chinese regulatory catalogs plus GB 18218-2018 Table 1.\n2. Call \`get_ghs_and_transport_summary\` (lang="zh") to inspect its GB 30000 GHS hazards, UN transport class, flash point, and GBZ 2.1 exposure limits.\n3. Produce a clear executive summary table highlighting mandatory permits/controls (e.g., hazardous chemical registration, explosive/drug precursor filing, controlled chemicals, major hazard assessment, OEL monitoring) and cite the AutoChemSDS links.`,
+          text: `Please perform a comprehensive China chemical regulatory compliance audit for "${identifier}":\n1. Call \`check_china_regulations\` to check all 10 official Chinese regulatory catalogs plus GB 18218-2018 Table 1.\n2. Call \`get_ghs_and_transport_summary\` (lang="zh") to inspect its GB 30000 GHS hazards, UN transport class, flash point, and GBZ 2.1 exposure limits.\n3. Produce a clear executive summary table highlighting mandatory permits/controls (e.g., hazardous chemical registration, explosive/drug precursor filing, controlled chemicals, major hazard assessment, OEL monitoring) and cite the AutoChemSDS links.`,
         },
       },
     ],
@@ -241,7 +241,7 @@ server.registerPrompt(
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error(`AutoChemSDS MCP Server v1.0.0 running on stdio (API: ${client.baseUrl})`);
+  console.error(`AutoChemSDS MCP Server v${PKG_VERSION} running on stdio (API: ${client.baseUrl})`);
 }
 
 main().catch((err) => {

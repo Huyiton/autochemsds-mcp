@@ -1,6 +1,6 @@
 {
   "name": "autochemsds-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mcpName": "io.github.Huyiton/autochemsds-mcp",
   "description": "MCP server for AutoChemSDS — Free chemical Safety Data Sheets (UN GHS Rev. 11 & China GB 30000), GHS/UN transport data, CAS resolution, and China 11-catalog regulatory compliance screening.",
   "type": "module",
