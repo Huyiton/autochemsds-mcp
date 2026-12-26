@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.autochemsds/autochemsds-mcp",
+  "description": "Free chemical Safety Data Sheets (UN GHS Rev. 11 & China GB 30000), GHS/UN transport data, CAS lookup, and one-click China 11-catalog regulatory compliance screening powered by AutoChemSDS.",
+  "repository": {
+    "url": "https://github.com/Huyiton/autochemsds-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registry_type": "npm",
+      "identifier": "autochemsds-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

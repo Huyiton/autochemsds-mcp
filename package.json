@@ -1,0 +1,67 @@
+{
+  "name": "autochemsds-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for AutoChemSDS — Free chemical Safety Data Sheets (UN GHS Rev. 11 & China GB 30000), GHS/UN transport data, CAS resolution, and China 11-catalog regulatory compliance screening.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "autochemsds-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README_zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "test:smoke": "node tests/smoke.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "sds",
+    "msds",
+    "safety-data-sheet",
+    "ghs",
+    "un-ghs",
+    "gb30000",
+    "gbz2-1",
+    "gb18218",
+    "chemical-safety",
+    "ehs",
+    "hazmat",
+    "cas-number",
+    "china-regulations",
+    "autochemsds"
+  ],
+  "author": "AutoChemSDS <https://autochemsds.com>",
+  "license": "MIT",
+  "homepage": "https://autochemsds.com/api-docs_en.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huyiton/autochemsds-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Huyiton/autochemsds-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,15 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      baseUrl:
+        type: string
+        description: Optional AutoChemSDS API base URL (defaults to https://autochemsds.com)
+        default: https://autochemsds.com
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "autochemsds-mcp"],
+      env: config.baseUrl ? { AUTOCHEMSDS_BASE_URL: config.baseUrl } : {}
+    })
