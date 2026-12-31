@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-purple.svg)](https://modelcontextprotocol.io)
+[![Glama MCP Server](https://glama.ai/mcp/servers/@Huyiton/autochemsds-mcp/badge)](https://glama.ai/mcp/servers/@Huyiton/autochemsds-mcp)
 [![Powered by AutoChemSDS](https://img.shields.io/badge/Data-AutoChemSDS.com-1a73e8.svg)](https://autochemsds.com/en/)
 
 > **Model Context Protocol (MCP) server for [AutoChemSDS](https://autochemsds.com/en/)** — giving AI assistants direct, zero-auth access to free global chemical **Safety Data Sheets (SDS / MSDS)** under **UN GHS Rev. 11** & **China GB/T 16483 / GB 30000**, plus one-click **China 11-catalog regulatory compliance screening**.
