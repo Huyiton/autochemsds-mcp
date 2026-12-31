@@ -6,7 +6,7 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-purple.svg)](https://modelcontextprotocol.io)
 [![官网 AutoChemSDS](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-AutoChemSDS.com-1a73e8.svg)](https://autochemsds.com/)
 
-> **[AutoChemSDS](https://autochemsds.com/) 官方 MCP Server（Model Context Protocol）** —— 让 Claude Desktop、Cursor、Windsurf、Cline、VS Code、Antigravity 等 AI 工具免密钥直连 22,000+ 化学品 **中英文 SDS/MSDS（中国 GB/T 16483 & GB 30000 / 联合国 UN GHS Rev. 11）**，并支持 **单化学品一键穿透查询中国全部 10+1 套官方监管名录**。
+> **[AutoChemSDS](https://autochemsds.com/) 官方 MCP Server（Model Context Protocol）** —— 让 Claude Desktop、Cursor、Windsurf、Cline、VS Code、Antigravity 等 AI 工具免密钥直连全球化学品 **中英文 SDS/MSDS（中国 GB/T 16483 & GB 30000 / 联合国 UN GHS Rev. 11）**，并支持 **单化学品一键穿透查询中国全部 10+1 套官方监管名录**。
 
 [English README](./README.md) · [AutoChemSDS 官网首页](https://autochemsds.com/) · [中国监管名录一键查询](https://autochemsds.com/catalog/hazardous-chemicals) · [GB 18218 重大危险源 R 值计算器](https://autochemsds.com/tools/gb18218) · [开放 API 文档](https://autochemsds.com/api-docs.html)
 
@@ -21,13 +21,13 @@
    - 《易制爆危险化学品名录（2017年版）》
    - 《易制毒化学品的分类和品种目录》（2025-12-31 版）
    - 《重点监管的危险化学品名录（第一、二批）》
-   - 《高毒物品目录》
+   - 《高毒物品目录（2003年版）》（54 种）
    - 《各类监控化学品名录》（工业和信息化部令第52号，含官方豁免例外）
    - 《工作场所有害因素职业接触限值》（GBZ 2.1—2019 含第1、2号修改单，411 项 OELs + 29 项 BELs）
    - 《麻醉药品和精神药品品种目录（2025年版）》（524 项）
    - 《中国严格限制的有毒化学品名录（2023年版）》（9 大类）
-   - 《优先控制化学品名录（第一、二批）》（PC001–PC040）
-   - 《危险化学品重大危险源辨识》（GB 18218-2018 表 1 临界量 Q 与校正系数 β）
+   - 《优先控制化学品名录（第一、二、三批）》（PC001–PC063，63 种/类）
+   - 《危险化学品重大危险源辨识》（GB 18218-2018 表 1 共 85 项临界量 Q 与校正系数 β）
 4. **内置本地缓存，省额度**：默认 30 分钟内存缓存（最多 200 条），同一会话重复查询同一化学品不重复消耗每日 35 次免费额度。
 
 ---
@@ -78,7 +78,7 @@ npm run build
 
 ## 常用在线工具直达
 
-- [AutoChemSDS 中文首页](https://autochemsds.com/) — 22,000+ 化学品免费 SDS 查询与 Word 下载
+- [AutoChemSDS 中文首页](https://autochemsds.com/) — 全球化学品免费 SDS 查询与 Word 下载
 - [中国化学品监管名录一键查询](https://autochemsds.com/catalog/hazardous-chemicals) — 一次查清 11 项名录收录
 - [GB 18218-2018 重大危险源 R 值计算器](https://autochemsds.com/tools/gb18218) — 自动读取 GHS 对照表 1/表 2 算 R 值
 - [GBZ 2.1—2019 职业接触限值查询](https://autochemsds.com/catalog/gbz2-1) — 411 项 OELs + 29 项 BELs

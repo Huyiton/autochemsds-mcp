@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const pkg = require("../package.json") as { version?: string };
-export const PKG_VERSION = pkg.version || "1.0.2";
+export const PKG_VERSION = pkg.version || "1.0.3";
 
 export type SdsLang = "zh" | "en";
 

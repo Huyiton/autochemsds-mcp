@@ -6,7 +6,7 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-purple.svg)](https://modelcontextprotocol.io)
 [![Powered by AutoChemSDS](https://img.shields.io/badge/Data-AutoChemSDS.com-1a73e8.svg)](https://autochemsds.com/en/)
 
-> **Model Context Protocol (MCP) server for [AutoChemSDS](https://autochemsds.com/en/)** — giving AI assistants direct, zero-auth access to 22,000+ free chemical **Safety Data Sheets (SDS / MSDS)** under **UN GHS Rev. 11** & **China GB/T 16483 / GB 30000**, plus one-click **China 11-catalog regulatory compliance screening**.
+> **Model Context Protocol (MCP) server for [AutoChemSDS](https://autochemsds.com/en/)** — giving AI assistants direct, zero-auth access to free global chemical **Safety Data Sheets (SDS / MSDS)** under **UN GHS Rev. 11** & **China GB/T 16483 / GB 30000**, plus one-click **China 11-catalog regulatory compliance screening**.
 
 [中文文档 (README_zh.md)](./README_zh.md) · [Online SDS Search](https://autochemsds.com/en/) · [Open API Guide](https://autochemsds.com/api-docs_en.html) · [China Regulatory Catalogs](https://autochemsds.com/catalog/hazardous-chemicals) · [GB 18218 Calculator](https://autochemsds.com/tools/gb18218)
 
@@ -26,8 +26,8 @@
   7. Occupational Exposure Limits for Hazardous Agents in the Workplace (**GBZ 2.1—2019** incl. Amendments 1 & 2 — 411 OELs & 29 BELs)
   8. Narcotic Drugs and Psychotropic Substances Lists (2025 Edition — 524 items)
   9. List of Toxic Chemicals Severely Restricted in China (2023 Edition — 9 categories)
-  10. Priority Control Chemical List (Batch 1 & 2 — PC001–PC040)
-  11. **GB 18218-2018** Major Hazard Identification Table 1 Threshold Quantities (`Q` & `β`)
+  10. Priority Control Chemical List (Batch 1–3 — PC001–PC063, 63 items)
+  11. **GB 18218-2018** Major Hazard Identification Table 1 (85 items) Threshold Quantities (`Q` & `β`)
 - **Built-in Smart Caching**: Automatically caches responses in memory (30-minute TTL, up to 200 entries) so repeated lookups during an AI conversation consume **0 extra daily quota**.
 - **Low-Token Design**: Compact Markdown endpoints + optional SDS section filtering (`sections: [2, 8, 9, 14]`) keep LLM context lean and accurate.
 
